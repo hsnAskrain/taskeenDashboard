@@ -1,0 +1,1160 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "AppController_getHello",
+        "parameters": [],
+        "responses": {
+          "200": { "description": "Welcome message retrieved successfully" }
+        },
+        "summary": "Get application welcome message",
+        "tags": ["Application"]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userName": { "type": "string", "example": "super" },
+                  "password": { "type": "string", "example": "Moh@9801" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login successful" },
+          "401": { "description": "Invalid credentials" }
+        },
+        "summary": "User login",
+        "tags": ["Authentication"]
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fullname": { "type": "string", "example": "John Doe" },
+                  "userName": { "type": "string", "example": "johndoe" },
+                  "role": { "type": "string", "example": "user" }
+                },
+                "required": ["fullname", "userName", "role"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User registered successfully" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden - Admin role required" },
+          "409": { "description": "Username already exists" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Register new user (Admin only)",
+        "tags": ["Authentication"]
+      }
+    },
+    "/auth/reset-password": {
+      "post": {
+        "operationId": "AuthController_resetPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userName": { "type": "string", "example": "johndoe" }
+                },
+                "required": ["userName"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Password reset successfully" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden - Admin role required" },
+          "404": { "description": "User not found" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Reset user password to User123A (Admin only)",
+        "tags": ["Authentication"]
+      }
+    },
+    "/auth/change-password": {
+      "post": {
+        "operationId": "AuthController_changePassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "oldPassword": {
+                    "type": "string",
+                    "example": "oldPassword123"
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "example": "newPassword123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Password changed successfully" },
+          "401": { "description": "Invalid old password" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Change user password",
+        "tags": ["Authentication"]
+      }
+    },
+    "/auth/profile": {
+      "get": {
+        "operationId": "AuthController_getProfile",
+        "parameters": [],
+        "responses": {
+          "200": { "description": "Profile retrieved successfully" },
+          "401": { "description": "Unauthorized" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Get user profile",
+        "tags": ["Authentication"]
+      }
+    },
+    "/auth/users": {
+      "get": {
+        "operationId": "AuthController_getAllUsers",
+        "parameters": [],
+        "responses": {
+          "200": { "description": "Users retrieved successfully" },
+          "401": { "description": "Unauthorized" },
+          "403": { "description": "Forbidden - Admin role required" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Get all users (Admin only)",
+        "tags": ["Authentication"]
+      }
+    },
+    "/family": {
+      "post": {
+        "operationId": "FamilyController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateFamilyDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Family"]
+      },
+      "get": {
+        "operationId": "FamilyController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Family"]
+      }
+    },
+    "/family/with-members": {
+      "post": {
+        "operationId": "FamilyController_createFamilyWithMembers",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFamilyWithMembersDto"
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Family"]
+      }
+    },
+    "/family/{id}": {
+      "get": {
+        "operationId": "FamilyController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Family"]
+      },
+      "patch": {
+        "operationId": "FamilyController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateFamilyDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Family"]
+      },
+      "put": {
+        "operationId": "FamilyController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateFamilyDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Family"]
+      },
+      "delete": {
+        "operationId": "FamilyController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Family"]
+      }
+    },
+    "/family-member": {
+      "post": {
+        "operationId": "FamilyMemberController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateFamilyMemberDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["FamilyMember"]
+      },
+      "get": {
+        "operationId": "FamilyMemberController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["FamilyMember"]
+      }
+    },
+    "/family-member/{id}": {
+      "get": {
+        "operationId": "FamilyMemberController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["FamilyMember"]
+      },
+      "patch": {
+        "operationId": "FamilyMemberController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateFamilyMemberDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["FamilyMember"]
+      },
+      "put": {
+        "operationId": "FamilyMemberController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateFamilyMemberDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["FamilyMember"]
+      },
+      "delete": {
+        "operationId": "FamilyMemberController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["FamilyMember"]
+      }
+    },
+    "/relative": {
+      "post": {
+        "operationId": "RelativeController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateRelativeDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Relative"]
+      },
+      "get": {
+        "operationId": "RelativeController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Relative"]
+      }
+    },
+    "/relative/{id}": {
+      "get": {
+        "operationId": "RelativeController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Relative"]
+      },
+      "patch": {
+        "operationId": "RelativeController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateRelativeDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Relative"]
+      },
+      "put": {
+        "operationId": "RelativeController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateRelativeDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Relative"]
+      },
+      "delete": {
+        "operationId": "RelativeController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Relative"]
+      }
+    },
+    "/job-information": {
+      "post": {
+        "operationId": "JobInformationController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateJobInformationDto"
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["JobInformation"]
+      },
+      "get": {
+        "operationId": "JobInformationController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["JobInformation"]
+      }
+    },
+    "/job-information/{id}": {
+      "get": {
+        "operationId": "JobInformationController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["JobInformation"]
+      },
+      "patch": {
+        "operationId": "JobInformationController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateJobInformationDto"
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["JobInformation"]
+      },
+      "put": {
+        "operationId": "JobInformationController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateJobInformationDto"
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["JobInformation"]
+      },
+      "delete": {
+        "operationId": "JobInformationController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["JobInformation"]
+      }
+    },
+    "/department": {
+      "post": {
+        "operationId": "DepartmentController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateDepartmentDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Department"]
+      },
+      "get": {
+        "operationId": "DepartmentController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Department"]
+      }
+    },
+    "/department/{id}": {
+      "get": {
+        "operationId": "DepartmentController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Department"]
+      },
+      "patch": {
+        "operationId": "DepartmentController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateDepartmentDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Department"]
+      },
+      "put": {
+        "operationId": "DepartmentController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateDepartmentDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Department"]
+      },
+      "delete": {
+        "operationId": "DepartmentController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Department"]
+      }
+    },
+    "/division": {
+      "post": {
+        "operationId": "DivisionController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateDivisionDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Division"]
+      },
+      "get": {
+        "operationId": "DivisionController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Division"]
+      }
+    },
+    "/division/{id}": {
+      "get": {
+        "operationId": "DivisionController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Division"]
+      },
+      "patch": {
+        "operationId": "DivisionController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateDivisionDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Division"]
+      },
+      "put": {
+        "operationId": "DivisionController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateDivisionDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Division"]
+      },
+      "delete": {
+        "operationId": "DivisionController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Division"]
+      }
+    },
+    "/unit": {
+      "post": {
+        "operationId": "UnitController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateUnitDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Unit"]
+      },
+      "get": {
+        "operationId": "UnitController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Unit"]
+      }
+    },
+    "/unit/{id}": {
+      "get": {
+        "operationId": "UnitController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Unit"]
+      },
+      "patch": {
+        "operationId": "UnitController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateUnitDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Unit"]
+      },
+      "put": {
+        "operationId": "UnitController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateUnitDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Unit"]
+      },
+      "delete": {
+        "operationId": "UnitController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Unit"]
+      }
+    },
+    "/previous-residential-address": {
+      "post": {
+        "operationId": "PreviousResidentialAddressController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePreviousResidentialAddressDto"
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["PreviousResidentialAddress"]
+      },
+      "get": {
+        "operationId": "PreviousResidentialAddressController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["PreviousResidentialAddress"]
+      }
+    },
+    "/previous-residential-address/{id}": {
+      "get": {
+        "operationId": "PreviousResidentialAddressController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["PreviousResidentialAddress"]
+      },
+      "patch": {
+        "operationId": "PreviousResidentialAddressController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePreviousResidentialAddressDto"
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["PreviousResidentialAddress"]
+      },
+      "put": {
+        "operationId": "PreviousResidentialAddressController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePreviousResidentialAddressDto"
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["PreviousResidentialAddress"]
+      },
+      "delete": {
+        "operationId": "PreviousResidentialAddressController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["PreviousResidentialAddress"]
+      }
+    },
+    "/kinship": {
+      "post": {
+        "operationId": "KinshipController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateKinshipDto" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["Kinship"]
+      },
+      "get": {
+        "operationId": "KinshipController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Kinship"]
+      }
+    },
+    "/kinship/{id}": {
+      "get": {
+        "operationId": "KinshipController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Kinship"]
+      },
+      "patch": {
+        "operationId": "KinshipController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateKinshipDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Kinship"]
+      },
+      "put": {
+        "operationId": "KinshipController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateKinshipDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["Kinship"]
+      },
+      "delete": {
+        "operationId": "KinshipController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["Kinship"]
+      }
+    },
+    "/academic-achievement": {
+      "post": {
+        "operationId": "AcademicAchievementController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAcademicAchievementDto"
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "tags": ["AcademicAchievement"]
+      },
+      "get": {
+        "operationId": "AcademicAchievementController_findAll",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["AcademicAchievement"]
+      }
+    },
+    "/academic-achievement/{id}": {
+      "get": {
+        "operationId": "AcademicAchievementController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["AcademicAchievement"]
+      },
+      "patch": {
+        "operationId": "AcademicAchievementController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAcademicAchievementDto"
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["AcademicAchievement"]
+      },
+      "put": {
+        "operationId": "AcademicAchievementController_replace",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAcademicAchievementDto"
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "" } },
+        "tags": ["AcademicAchievement"]
+      },
+      "delete": {
+        "operationId": "AcademicAchievementController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "" } },
+        "tags": ["AcademicAchievement"]
+      }
+    }
+  },
+  "info": {
+    "title": "Housing API",
+    "description": "Housing Management API Documentation",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" }
+    },
+    "schemas": {
+      "CreateFamilyDto": { "type": "object", "properties": {} },
+      "CreateFamilyWithMembersDto": { "type": "object", "properties": {} },
+      "UpdateFamilyDto": { "type": "object", "properties": {} },
+      "CreateFamilyMemberDto": { "type": "object", "properties": {} },
+      "UpdateFamilyMemberDto": { "type": "object", "properties": {} },
+      "CreateRelativeDto": { "type": "object", "properties": {} },
+      "UpdateRelativeDto": { "type": "object", "properties": {} },
+      "CreateJobInformationDto": { "type": "object", "properties": {} },
+      "UpdateJobInformationDto": { "type": "object", "properties": {} },
+      "CreateDepartmentDto": { "type": "object", "properties": {} },
+      "UpdateDepartmentDto": { "type": "object", "properties": {} },
+      "CreateDivisionDto": { "type": "object", "properties": {} },
+      "UpdateDivisionDto": { "type": "object", "properties": {} },
+      "CreateUnitDto": { "type": "object", "properties": {} },
+      "UpdateUnitDto": { "type": "object", "properties": {} },
+      "CreatePreviousResidentialAddressDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdatePreviousResidentialAddressDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateKinshipDto": { "type": "object", "properties": {} },
+      "UpdateKinshipDto": { "type": "object", "properties": {} },
+      "CreateAcademicAchievementDto": { "type": "object", "properties": {} },
+      "UpdateAcademicAchievementDto": { "type": "object", "properties": {} }
+    }
+  }
+}

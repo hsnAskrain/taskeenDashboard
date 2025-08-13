@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Enhanced Professional Light Theme */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0 0;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+    --primary: 212 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 215 25% 15%;
+    --muted: 210 25% 95%;
+    --muted-foreground: 215 15% 45%;
+    --accent: 213 95% 94%;
+    --accent-foreground: 212 100% 45%;
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 25% 88%;
+    --input: 214 25% 93%;
+    --ring: 212 100% 50%;
+    --radius: 0.75rem;
+    
+    /* Modern Sidebar Colors */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 20%;
+    --sidebar-primary: 212 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 97%;
+    --sidebar-accent-foreground: 215 25% 15%;
+    --sidebar-border: 214 20% 92%;
+    --sidebar-ring: 212 100% 50%;
+    
+    /* Success Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning Colors */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Info Colors */
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    
+    /* Additional Theme Colors for Reports */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    /*  Dark Theme */
+    --background: 220 15% 8%;
+    --foreground: 210 20% 90%;
+    --card: 220 15% 10%;
+    --card-foreground: 210 20% 90%;
+    --popover: 220 15% 10%;
+    --popover-foreground: 210 20% 90%;
+    --primary: 212 100% 60%;
+    --primary-foreground: 220 15% 8%;
+    --secondary: 220 10% 15%;
+    --secondary-foreground: 210 20% 85%;
+    --muted: 220 10% 12%;
+    --muted-foreground: 215 15% 55%;
+    --accent: 220 10% 15%;
+    --accent-foreground: 212 100% 60%;
+    --destructive: 0 75% 65%;
+    --destructive-foreground: 220 15% 8%;
+    --border: 220 10% 18%;
+    --input: 220 10% 15%;
+    --ring: 212 100% 60%;
+    
+    /* Dark Sidebar Colors */
+    --sidebar-background: 220 15% 6%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 212 100% 60%;
+    --sidebar-primary-foreground: 220 15% 6%;
+    --sidebar-accent: 220 10% 12%;
+    --sidebar-accent-foreground: 210 20% 85%;
+    --sidebar-border: 220 10% 15%;
+    --sidebar-ring: 212 100% 60%;
+    
+    /* Dark Success Colors */
+    --success: 142 70% 45%;
+    --success-foreground: 220 15% 8%;
+    
+    /* Dark Warning Colors */
+    --warning: 38 85% 55%;
+    --warning-foreground: 220 15% 8%;
+    
+    /* Dark Info Colors */
+    --info: 199 80% 55%;
+    --info-foreground: 220 15% 8%;
+    
+    /* Dark Additional Theme Colors for Reports */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    /* Prevent flash of unstyled content */
+    color-scheme: light dark;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* Ensure smooth theme transitions */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* Ensure all interactive elements follow theme */
+  button, input, select, textarea {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Ensure proper theme inheritance */
+  * {
+    border-color: hsl(var(--border));
+  }
+}
+
+@layer utilities {
+  .text-outline-theme {
+    color: rgb(0, 0, 0); /* Fill color in light mode */
+  }
+
+  .dark .text-outline-theme {
+    color: rgb(255, 255, 255); /* Fill color in dark mode */
+  }
+}
+
+
+
+/* Arabic/RTL specific styles */
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+/* Modern Professional Styling */
+.gradient-bg {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(212 100% 60%) 100%);
+}
+
+.stats-card {
+  @apply bg-gradient-to-br from-white via-blue-50/30 to-blue-100/40 dark:from-card dark:via-blue-950/10 dark:to-blue-950/20 
+         border-2 border-blue-200/60 dark:border-blue-800/40 rounded-xl shadow-lg hover:shadow-xl 
+         transition-all duration-300 backdrop-blur-sm hover:scale-[1.02];
+}
+
+.success-card {
+  @apply bg-gradient-to-br from-white via-green-50/30 to-green-100/40 dark:from-card dark:via-green-950/10 dark:to-green-950/20 
+         border-2 border-green-200/60 dark:border-green-800/40 rounded-xl shadow-lg hover:shadow-xl 
+         transition-all duration-300 hover:scale-[1.02];
+}
+
+.warning-card {
+  @apply bg-gradient-to-br from-white via-amber-50/30 to-amber-100/40 dark:from-card dark:via-amber-950/10 dark:to-amber-950/20 
+         border-2 border-amber-200/60 dark:border-amber-800/40 rounded-xl shadow-lg hover:shadow-xl 
+         transition-all duration-300 hover:scale-[1.02];
+}
+
+.info-card {
+  @apply bg-gradient-to-br from-white via-cyan-50/30 to-cyan-100/40 dark:from-card dark:via-cyan-950/10 dark:to-cyan-950/20 
+         border-2 border-cyan-200/60 dark:border-cyan-800/40 rounded-xl shadow-lg hover:shadow-xl 
+         transition-all duration-300 hover:scale-[1.02];
+}
+
+.purple-card {
+  @apply bg-gradient-to-br from-white via-purple-50/30 to-purple-100/40 dark:from-card dark:via-purple-950/10 dark:to-purple-950/20 
+         border-2 border-purple-200/60 dark:border-purple-800/40 rounded-xl shadow-lg hover:shadow-xl 
+         transition-all duration-300 hover:scale-[1.02];
+}
+
+.enhanced-card {
+  @apply bg-gradient-to-br from-white via-slate-50/30 to-slate-100/40 dark:from-card dark:via-slate-800/10 dark:to-slate-700/20 
+         border-2 border-slate-200/60 dark:border-slate-700/40 rounded-xl shadow-lg hover:shadow-xl 
+         transition-all duration-300 backdrop-blur-sm hover:scale-[1.01];
+}
+
+.glass-effect {
+  @apply bg-card/90 backdrop-blur-lg border-2 border-border/60 shadow-lg;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/30;
+}
+
+/* Print styles for reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-header {
+    @apply text-center mb-8;
+  }
+  
+  .print-logo {
+    @apply mx-auto mb-4;
+  }
+}
